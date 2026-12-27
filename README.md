@@ -1,0 +1,194 @@
+# sumitparakh.github.io
+
+Personal portfolio for **Sumit Parakh**: a static-exported Next.js single-page app with hash routing, designed for GitHub Pages.
+
+- **Live site:** [https://sumitparakh.github.io/](https://sumitparakh.github.io/)
+- **Repo:** [github.com/sumitparakh/sumitparakh.github.io](https://github.com/sumitparakh/sumitparakh.github.io)
+- **Design identity:** "Signal workbench": a dark-first, chartreuse-accented engineer's instrument panel with a light theme, self-hosted type, an interactive oscilloscope, a real terminal, and an editorial work log.
+
+## What is inside
+
+- **Hash-routed SPA** so reloads, deep links, and back/forward never 404 on GitHub Pages.
+- **Home** (`#/`): asymmetric typography-led hero, live signal oscilloscope + inline terminal, selected work index, live GitHub readout with snapshot fallback, talk highlight, "Now", contact CTA.
+- **Work explorer** (`#/work`): searchable, tag-filterable master-detail project index plus timeline view; filters, search, sort, and view sync to the URL.
+- **Case studies** (`#/work/:slug`): sticky metadata rail, section deep links, outcome callout, prev/next navigation.
+- **About** (`#/about`): bio, local avatar, profile facts, skills, experience log (draft-gated), talks, optional writing links, contact.
+- **Command palette** (`Cmd/Ctrl+K`): keyboard-first navigation, project search, theme/motion/copy-email actions, external links.
+- **Terminal overlay** (`Ctrl+``): a real command parser with history, tab completion, and commands wired to portfolio content.
+- **Theme + motion controls**: dark/light/system theme persisted in `localStorage`; standard/reduced/off motion preference with a visible pause control for the signal animation.
+- **AI-agent endpoints**: `/llms.txt`, `/llms-full.txt`, `/work.json`, `/.well-known/mcp/server-card.json`, and experimental in-browser WebMCP read-only tools.
+- **Accessibility**: native `<dialog>` modals, skip link, route announcements and focus management, visible focus rings, 44px touch targets, reduced-motion handling, contrast-checked OKLCH tokens.
+
+## Stack
+
+- Next.js 16.5 (App Router) with `output: "export"` static export
+- React 19, TypeScript strict, Tailwind CSS v4 (plus bespoke component CSS)
+- Self-hosted Fontsource fonts: Bricolage Grotesque (display), Instrument Sans (body), IBM Plex Mono (terminal/metadata)
+- Motion (`motion/react`) for the toast; CSS + Canvas for the rest
+- `lucide-react` icons
+- Vitest for unit tests; `tsx` for build scripts; `sharp` + headless Chrome for one-off asset generation
+- GitHub Actions Pages deployment
+
+## Local development
+
+Requires Node 22 (see `.nvmrc`).
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+> If your shell exports `NODE_ENV=production`, npm skips devDependencies. Use `NODE_ENV=development npm install` in that case.
+
+Scripts:
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server. `predev` validates content and generates agent files (drafts included for local review). |
+| `npm run build` | Static export: validate content, generate agent files, `next build`, write `out/404.html` redirect shell and `out/.nojekyll`. |
+| `npm run preview` | Serve `out/` locally on `http://127.0.0.1:4173` with GitHub Pages style `404.html` fallback. |
+| `npm run lint` | ESLint. |
+| `npm run typecheck` | `tsc --noEmit`. |
+| `npm run test` | Vitest unit tests (hash router and project filters). |
+| `npm run validate` | Validate `content/` (required fields, unique slugs, safe links, draft warnings). |
+| `npm run generate:assets` | Regenerate `public/og.png`, favicons, and `public/avatar.webp` (uses installed Google Chrome and `sharp`). |
+| `npm run generate:agent-files` | Regenerate `public/llms.txt`, `llms-full.txt`, `work.json`, and the MCP card from content. |
+
+## Hash routing contract
+
+The site is one static `index.html`; all views live behind the hash.
+
+| Hash URL | View |
+| --- | --- |
+| `#/` or `/` | Home |
+| `#/work` | Project explorer |
+| `#/work/:slug` | Case study |
+| `#/about` | About and contact |
+| anything else | "Signal lost" not-found view |
+
+Query state lives inside the hash for shareable URLs:
+
+- `#/work?q=mcp&tag=AI%20agents&sort=newest&view=timeline`
+- `#/work/ux-critic?section=approach`
+- `#/about?to=contact`
+
+Implementation:
+
+- `src/lib/hash-router.ts` parses and builds hash routes, normalizes paths, and emits updates to a `useSyncExternalStore` hook (`src/hooks/useHashRoute.ts`).
+- Internal links are plain `<a href="#/...">` anchors (`buildHash()`), never Next `<Link>` or raw `#id` anchors.
+- Filter/search changes use `history.replaceState` (via `navigate(..., { replace: true })`) so typing does not spam history; route navigation pushes history entries.
+- Route changes update `document.title`, announce the route, focus `<main>`, and scroll to top or to a `?section=` / `?to=` target.
+- `scripts/postbuild.mjs` copies `out/index.html` to `out/404.html` and injects a tiny head script that redirects any non-hash pathname to `/#/<path><search>`. It also writes `.nojekyll`. This covers accidental non-hash links on GitHub Pages.
+
+## Editing content
+
+Everything visible comes from typed files in `content/`:
+
+| File | Contents |
+| --- | --- |
+| `content/types.ts` | TypeScript data model. |
+| `content/profile.ts` | Name, role, company, location, bios, socials, email, resume URL, avatar, stats snapshot, interests. |
+| `content/projects.ts` | Projects: slug, title, year, role, status, summary, outcome, tags, stack, links, optional GitHub snapshot, case-study sections/media. |
+| `content/experience.ts` | Experience timeline entries. |
+| `content/talks.ts` | Talks with links. |
+| `content/writing.ts` | Optional external articles. The Writing section is hidden until non-empty. |
+| `content/skills.ts` | Skill groups. |
+
+### Drafts and placeholders
+
+- Any item with `draft: true` renders in development with a visible **Draft** chip and is hidden from production builds unless `NEXT_PUBLIC_SHOW_DRAFTS=1` is set at build time.
+- Agent files and production builds exclude drafts by default.
+- `npm run validate` fails on duplicate slugs, missing required fields, invalid links, or internal links to unknown routes/projects. It warns about drafts and missing email/resume.
+- Add project media under `public/` and reference it as a local path in `project.caseStudy.media` (with width, height, and alt text). Only add images you have verified.
+
+### Content checklist
+
+Before sharing broadly, review and fill these:
+
+1. **Profile**: confirm current title, company, location, and bio. Provide a public email by setting `profile.email`; set `profile.resumeUrl` after adding `public/resume.pdf`.
+2. **Experience**: confirm `content/experience.ts` dates and details, then set `draft: false` on the Perforce Software entry (or replace it).
+3. **Projects**: review case-study wording, add outcomes/metrics and media; confirm roles (for example, `nx-python` is seeded as Contributor with 5 contributions and 10 forks, not creator).
+4. **Talks**: confirm the AI-India 2026 talk date, event URL, slides, or video links.
+5. **Writing**: add external article links to `content/writing.ts` if desired.
+6. **Stats**: update the snapshot in `profile.ts` if you stop fetching live numbers; the site fetches GitHub public stats live with a 1-hour session cache and falls back to the snapshot.
+
+### Generating agent files
+
+`npm run generate:agent-files` (or the `predev` / `prebuild` hooks) reads `content/` and writes:
+
+- `public/llms.txt`: concise profile, selected work, routes, links to machine-readable files, and WebMCP tool list.
+- `public/llms-full.txt`: full markdown archive of bio, projects, case studies, experience, talks, skills, and writing.
+- `public/work.json`: structured JSON (`generatedAt`, `siteUrl`, `routes`, `profile`, `projects`, `experience`, `talks`, `writing`, `skills`).
+- `public/.well-known/mcp/server-card.json`: MCP discovery card describing the read-only tools and resource URLs.
+
+These generated files are gitignored; they are rebuilt automatically before dev and build.
+
+### WebMCP tools
+
+`src/lib/webmcp.ts` feature-detects `document.modelContext` / `navigator.modelContext`. When present, it registers read-only tools from content: `get_profile_summary`, `get_work`, `get_case_study`, `search_portfolio`. Unsupported browsers get a silent no-op.
+
+## Assets
+
+```bash
+npm run generate:assets
+```
+
+- Renders `public/og.png` (1200x630) with headless Chrome using the same self-hosted fonts.
+- Renders `src/app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png` from `src/app/icon.svg`.
+- Downloads the public GitHub avatar, resizes it to 320px, and writes `public/avatar.webp`.
+- Requires Google Chrome installed at `/Applications/Google Chrome.app` on macOS and network access for the avatar.
+
+Favicons use `src/app/icon.svg`; metadata, Open Graph, JSON-LD `Person`, robots, sitemap, and manifest live in `src/app/layout.tsx` and `public/`.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds and deploys `out/` to GitHub Pages on every push to `main` (and manual dispatch):
+
+1. `npm ci`
+2. `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`
+3. `actions/configure-pages`, `actions/upload-pages-artifact` (`./out`), `actions/deploy-pages`
+
+The repo uses a custom user site (`sumitparakh.github.io`), so no `basePath` is needed. In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** (or run `gh api -X POST repos/sumitparakh/sumitparakh.github.io/pages -f build_type=workflow`).
+
+Manual deploy check:
+
+```bash
+gh workflow run deploy.yml --ref main
+gh run watch
+curl -I https://sumitparakh.github.io/
+```
+
+Verify after deployment:
+
+- `https://sumitparakh.github.io/#/work/ux-critic` loads and reloads correctly.
+- `/llms.txt`, `/llms-full.txt`, `/work.json`, `/sitemap.xml`, `/robots.txt`, `/og.png` respond.
+- `https://sumitparakh.github.io/work/ux-critic` redirects to `/#/work/ux-critic` via `404.html`.
+- The repo is public.
+
+## Structure
+
+```
+.github/workflows/deploy.yml     GitHub Pages deploy
+content/                         Typed portfolio content
+public/                          Static assets + generated agent files (gitignored)
+scripts/                         Validate, generate, postbuild, preview, assets
+src/app/                         App Router entry, layout metadata/theme script, global CSS
+src/app/PortfolioApp.tsx         Client shell: routing, shortcuts, overlays, toast, WebMCP
+src/components/                  Header, footer, terminal, palette, hero, sections, UI primitives
+src/views/                       Home, Work, CaseStudy, About, NotFound
+src/lib/                         Hash router, theme/motion stores, content selectors, filters, WebMCP
+src/hooks/                       React hooks for route, theme, motion, GitHub stats, signal mode, copy
+```
+
+## Design and motion notes
+
+- Tokens live in `src/app/globals.css` in OKLCH with a dark default and an authored light theme. Colors, type scale, spacing, radii, and dialog elevation are CSS custom properties; run `node <design-skill>/scripts/check.mjs .` to re-check contrast.
+- `data-theme` and `data-motion` are applied by an inline pre-paint script in `src/app/layout.tsx` to avoid theme/motion flash and are re-applied in a layout effect for development Strict Mode.
+- The signal canvas pauses when offscreen, hidden, muted by motion preference, or paused via the instrument control.
+- Native `<dialog>` provides focus trapping and Escape handling for the palette, terminal overlay, and mobile menu. Dialog focus targets use `[data-dialog-autofocus]`.
+
+## License
+
+Personal portfolio content © Sumit Parakh. Code is available for reference and adaptation.

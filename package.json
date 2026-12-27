@@ -1,0 +1,43 @@
+{
+  "name": "sumitparakh.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "predev": "tsx scripts/validate-content.ts && tsx scripts/generate-agent-files.ts public --dev",
+    "build": "next build",
+    "prebuild": "tsx scripts/validate-content.ts && tsx scripts/generate-agent-files.ts public",
+    "postbuild": "node scripts/postbuild.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate-content.ts",
+    "generate:agent-files": "tsx scripts/generate-agent-files.ts public",
+    "generate:assets": "tsx scripts/generate-assets.mts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

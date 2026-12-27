@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sumitparakh.github.io/sitemap.xml
+# Machine-readable profile: https://sumitparakh.github.io/llms.txt
+# Structured content: https://sumitparakh.github.io/work.json

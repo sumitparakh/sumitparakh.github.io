@@ -2,7 +2,7 @@ import { profile } from "@content/profile";
 import { projects } from "@content/projects";
 import { buildHash, type Route } from "./hash-router";
 
-export const SITE_URL = "https://sumitparakh.github.io";
+export const SITE_URL = "https://sumit.abcl.ai";
 export const SITE_NAME = profile.name;
 export const SITE_TITLE = `${profile.name} | ${profile.role}`;
 export const SITE_DESCRIPTION = `${profile.name} is a ${profile.role} at ${profile.company} in ${profile.location}. Full-stack platforms, AI agents, MCP, and developer tooling.`;

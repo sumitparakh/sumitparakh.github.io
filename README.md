@@ -2,7 +2,7 @@
 
 Personal portfolio for **Sumit Parakh**: a static-exported Next.js single-page app with hash routing, designed for GitHub Pages.
 
-- **Live site:** [https://sumitparakh.github.io/](https://sumitparakh.github.io/)
+- **Live site:** [https://sumit.abcl.ai/](https://sumit.abcl.ai/) (`sumitparakh.github.io` redirects here)
 - **Repo:** [github.com/sumitparakh/sumitparakh.github.io](https://github.com/sumitparakh/sumitparakh.github.io)
 - **Design identity:** "Signal workbench": a dark-first, chartreuse-accented engineer's instrument panel with a light theme, self-hosted type, an interactive oscilloscope, a real terminal, and an editorial work log.
 
@@ -150,21 +150,22 @@ Favicons use `src/app/icon.svg`; metadata, Open Graph, JSON-LD `Person`, robots,
 2. `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`
 3. `actions/configure-pages`, `actions/upload-pages-artifact` (`./out`), `actions/deploy-pages`
 
-The repo uses a custom user site (`sumitparakh.github.io`), so no `basePath` is needed. In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** (or run `gh api -X POST repos/sumitparakh/sumitparakh.github.io/pages -f build_type=workflow`).
+The repo is served from the custom domain `sumit.abcl.ai` with a `CNAME` file in `public/`. GitHub Pages serves the user-site root, so no `basePath` is needed. In GitHub, **Settings → Pages** is configured as **GitHub Actions** with custom domain `sumit.abcl.ai` and **Enforce HTTPS** enabled. The default `sumitparakh.github.io` domain redirects to the custom domain. If you also want `www.sumit.abcl.ai`, add a CNAME DNS record for `www` to `sumitparakh.github.io` and add `www.sumit.abcl.ai` in Pages settings.
 
 Manual deploy check:
 
 ```bash
 gh workflow run deploy.yml --ref main
 gh run watch
-curl -I https://sumitparakh.github.io/
+curl -I https://sumit.abcl.ai/
 ```
 
 Verify after deployment:
 
-- `https://sumitparakh.github.io/#/work/ux-critic` loads and reloads correctly.
-- `/llms.txt`, `/llms-full.txt`, `/work.json`, `/sitemap.xml`, `/robots.txt`, `/og.png` respond.
-- `https://sumitparakh.github.io/work/ux-critic` redirects to `/#/work/ux-critic` via `404.html`.
+- `https://sumit.abcl.ai/#/work/ux-critic` loads and reloads correctly.
+- `/llms.txt`, `/llms-full.txt`, `/work.json`, `/sitemap.xml`, `/robots.txt`, `/og.png` respond on the custom domain.
+- `https://sumit.abcl.ai/work/ux-critic` returns the `404.html` shell that redirects to `/#/work/ux-critic`.
+- `https://sumitparakh.github.io/` redirects to `https://sumit.abcl.ai/`.
 - The repo is public.
 
 ## Structure

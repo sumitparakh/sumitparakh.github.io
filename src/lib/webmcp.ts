@@ -98,7 +98,7 @@ function searchPortfolio(input?: Record<string, unknown>) {
         type: "project",
         title: project.title,
         detail: project.summary,
-        url: `https://sumitparakh.github.io/#/work/${project.slug}`,
+        url: `https://sumit.abcl.ai/#/work/${project.slug}`,
       });
     }
   }

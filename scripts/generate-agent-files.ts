@@ -7,7 +7,7 @@ import { skills } from "../content/skills";
 import { talks } from "../content/talks";
 import { writing } from "../content/writing";
 
-const SITE_URL = "https://sumitparakh.github.io";
+const SITE_URL = "https://sumit.abcl.ai";
 
 const args = process.argv.slice(2);
 const outputDir =

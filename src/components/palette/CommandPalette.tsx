@@ -58,14 +58,26 @@ function isSubsequence(needle: string, haystack: string): boolean {
   return index === needle.length;
 }
 
-function matchesQuery(query: string, label: string, text: string): boolean {
-  const terms = normalizeSearch(query).split(" ").filter(Boolean);
-  if (terms.length === 0) return true;
+function matchScore(query: string, label: string, text: string): number {
+  const normalizedQuery = normalizeSearch(query);
+  if (!normalizedQuery) return 1;
 
+  const terms = normalizedQuery.split(" ").filter(Boolean);
   const haystack = normalizeSearch(text);
-  if (terms.every((term) => haystack.includes(term))) return true;
+  const labelText = normalizeSearch(label);
+  const allTermsMatch = terms.every((term) => haystack.includes(term));
 
-  return terms.length === 1 && isSubsequence(terms[0], normalizeSearch(label));
+  if (!allTermsMatch) {
+    return terms.length === 1 && isSubsequence(terms[0], labelText) ? 5 : 0;
+  }
+
+  let score = 10;
+  if (labelText === normalizedQuery) score += 100;
+  else if (labelText.startsWith(normalizedQuery)) score += 60;
+  else if (labelText.includes(normalizedQuery)) score += 40;
+  else if (terms.every((term) => labelText.includes(term))) score += 20;
+
+  return score;
 }
 
 function Highlight({ text, query }: { text: string; query: string }) {
@@ -227,13 +239,20 @@ function PalettePanel({ onClose }: PalettePanelProps) {
   const filteredItems = useMemo(() => {
     const normalized = normalizeSearch(query);
     if (!normalized) return items;
-    return items.filter((item) =>
-      matchesQuery(
-        normalized,
-        item.label,
-        `${item.label} ${item.description ?? ""} ${item.keywords ?? ""} ${item.group}`,
-      ),
-    );
+
+    return items
+      .map((item, index) => ({
+        item,
+        index,
+        score: matchScore(
+          normalized,
+          item.label,
+          `${item.label} ${item.description ?? ""} ${item.keywords ?? ""} ${item.group}`,
+        ),
+      }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map((entry) => entry.item);
   }, [items, query]);
 
   const groups = useMemo(() => {

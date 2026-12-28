@@ -19,6 +19,17 @@ export interface LinkItem {
   kind?: LinkKind;
 }
 
+export interface ProjectMilestone {
+  label: string;
+  date: string;
+}
+
+export interface ProjectSignal {
+  code: string;
+  label: string;
+  milestones: ProjectMilestone[];
+}
+
 export interface ProjectMedia {
   src: string;
   alt: string;
@@ -49,6 +60,7 @@ export interface Project {
   featured?: boolean;
   summary: string;
   outcome?: string;
+  signal?: ProjectSignal;
   tags: string[];
   stack: string[];
   links: LinkItem[];

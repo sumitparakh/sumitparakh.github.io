@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, MapPin, TerminalSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, TerminalSquare } from "lucide-react";
 import { InstrumentPanel } from "@/components/hero/InstrumentPanel";
+import { SignalHero } from "@/components/hero/SignalHero";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { GitHubReadout } from "@/components/sections/GitHubReadout";
 import {
@@ -20,76 +21,7 @@ export function HomePage() {
 
   return (
     <div className="view">
-      <section className="shell hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h1 id="hero-title" className="hero-title">
-            <span className="hero-line">Sumit</span>
-            <span className="hero-line hero-line-last">
-              Parakh<span className="hero-dot">.</span>
-            </span>
-          </h1>
-
-          <p className="hero-role">
-            <strong>{siteProfile.role}</strong> at {siteProfile.company}
-          </p>
-
-          <p className="hero-meta meta">
-            <span>
-              <MapPin
-                size={13}
-                strokeWidth={1.8}
-                aria-hidden="true"
-                style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }}
-              />
-              {siteProfile.location}
-            </span>
-            <span aria-hidden="true">/</span>
-            <span>{siteProfile.handle} on GitHub since 2013</span>
-          </p>
-
-          <p className="hero-bio">
-            {siteProfile.shortBio} I care about tools that make engineering
-            work clearer, faster, and easier to hand off.
-          </p>
-
-          <div className="hero-actions">
-            <a className="btn btn-primary" href={buildHash("/work")}>
-              Read the case studies
-              <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              className="text-link"
-              onClick={openTerminal}
-            >
-              <TerminalSquare size={16} strokeWidth={1.8} aria-hidden="true" />
-              Open terminal
-            </button>
-          </div>
-
-          <div className="hero-socials">
-            {siteProfile.socials.map((social) => (
-              <a
-                key={social.label}
-                className="text-link"
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {social.label}
-                <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            ))}
-            <a className="text-link" href="/llms.txt">
-              llms.txt
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-panel">
-          <InstrumentPanel />
-        </div>
-      </section>
+      <SignalHero />
 
       <section
         className="section section-rule"
@@ -147,6 +79,36 @@ export function HomePage() {
                 />
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section section-rule"
+        aria-labelledby="workbench-title"
+      >
+        <div className="shell workbench">
+          <div className="workbench-copy">
+            <h2 id="workbench-title" className="section-title">
+              Workbench<span className="hero-dot">.</span>
+            </h2>
+            <p className="section-intro">
+              A live signal monitor and terminal wired to this portfolio. Try{" "}
+              <span className="mono">help</span>,{" "}
+              <span className="mono">projects</span>, or{" "}
+              <span className="mono">theme light</span>.
+            </p>
+            <button
+              type="button"
+              className="text-link workbench-open"
+              onClick={openTerminal}
+            >
+              <TerminalSquare size={16} strokeWidth={1.8} aria-hidden="true" />
+              Open full terminal
+            </button>
+          </div>
+          <div className="workbench-panel">
+            <InstrumentPanel />
           </div>
         </div>
       </section>

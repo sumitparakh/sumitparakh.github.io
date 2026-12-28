@@ -17,6 +17,14 @@ export const projects: Project[] = [
       "A platform-aware UX/UI review skill that helps AI agents design, audit, and redesign products across Android, Web, iOS, Desktop, and AI experiences.",
     outcome:
       "Packages design heuristics, accessibility checks, and platform conventions into a reusable agent skill.",
+    signal: {
+      code: "01",
+      label: "UX Critic",
+      milestones: [
+        { date: "2026", label: "Agent skill" },
+        { date: "2026", label: "MIT release" },
+      ],
+    },
     tags: ["AI agents", "Design", "Open source"],
     stack: ["Agent skills", "UX heuristics", "Accessibility"],
     links: [
@@ -70,6 +78,14 @@ export const projects: Project[] = [
       "Demos from a talk on running MCP servers on serverless infrastructure, comparing stateful sessions with the stateless 2026-07-28 spec revision.",
     outcome:
       "Turns the MCP spec change into runnable stateful and stateless MCP server demos.",
+    signal: {
+      code: "02",
+      label: "Serverless MCP",
+      milestones: [
+        { date: "2026", label: "AI-India talk" },
+        { date: "2026", label: "Stateless demos" },
+      ],
+    },
     tags: ["AI agents", "MCP", "Open source"],
     stack: ["TypeScript", "MCP", "Serverless"],
     links: [
@@ -115,6 +131,14 @@ export const projects: Project[] = [
       "An Nx plugin for generating, building, linting, serving, and testing Python applications in an Nx workspace.",
     outcome:
       "Available as @nx-python/nx-python with 10 forks on GitHub.",
+    signal: {
+      code: "03",
+      label: "Nx Python",
+      milestones: [
+        { date: "2020", label: "Nx plugin" },
+        { date: "2023", label: "npm · 10 forks" },
+      ],
+    },
     tags: ["Developer tools", "Open source"],
     stack: ["TypeScript", "Nx", "Python", "Flake8"],
     links: [
@@ -158,6 +182,14 @@ export const projects: Project[] = [
       "A browser-based SQL editor and workspace aimed at people who spend their day writing queries.",
     outcome:
       "An Angular and Material Design experiment that grew into a 4-star open source editor with 31 tracked issues.",
+    signal: {
+      code: "04",
+      label: "SQL Editor",
+      milestones: [
+        { date: "2018", label: "Shipped" },
+        { date: "2023", label: "4 stars · 31 issues" },
+      ],
+    },
     tags: ["Developer tools", "Open source"],
     stack: ["Angular", "TypeScript", "Material Design"],
     links: [

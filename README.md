@@ -9,7 +9,7 @@ Personal portfolio for **Sumit Parakh**: a static-exported Next.js single-page a
 ## What is inside
 
 - **Hash-routed SPA** so reloads, deep links, and back/forward never 404 on GitHub Pages.
-- **Home** (`#/`): asymmetric typography-led hero, live signal oscilloscope + inline terminal, selected work index, live GitHub readout with snapshot fallback, talk highlight, "Now", contact CTA.
+- **Home** (`#/`): asymmetric typography-led hero with an interactive signal-routing map of lines of work and a synced channel guide, selected work index, workbench with live oscilloscope + inline terminal, live GitHub readout with snapshot fallback, talk highlight, "Now", contact CTA.
 - **Work explorer** (`#/work`): searchable, tag-filterable master-detail project index plus timeline view; filters, search, sort, and view sync to the URL.
 - **Case studies** (`#/work/:slug`): sticky metadata rail, section deep links, outcome callout, prev/next navigation.
 - **About** (`#/about`): bio, local avatar, profile facts, skills, experience log (draft-gated), talks, optional writing links, contact.

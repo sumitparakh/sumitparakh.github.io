@@ -36,11 +36,23 @@ export const visibleTalks: Talk[] = talks.filter(
   (talk) => showDrafts || !talk.draft,
 );
 
+export const featuredTalks: Talk[] = visibleTalks.filter(
+  (talk) => talk.featured,
+);
+
 export const visibleWriting: WritingItem[] = writing.filter(
   (item) => showDrafts || !item.draft,
 );
 
-const TAG_ORDER = ["AI agents", "MCP", "Design", "Developer tools", "Open source"];
+const TAG_ORDER = [
+  "AI engineering",
+  "Security",
+  "Platform",
+  "Leadership",
+  "Data",
+  "Frontend",
+  "Open source",
+];
 
 export const projectTags: string[] = TAG_ORDER.filter((tag) =>
   visibleProjects.some((project) => project.tags.includes(tag)),

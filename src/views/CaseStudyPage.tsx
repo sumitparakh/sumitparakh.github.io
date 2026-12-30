@@ -137,23 +137,25 @@ export function CaseStudyPage({ project, query }: CaseStudyPageProps) {
               </div>
             </div>
 
-            <div className="rail-block">
-              <p className="rail-label">Links</p>
-              <div className="rail-links">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    className="text-link"
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
-                    <ExternalLink size={13} strokeWidth={1.8} aria-hidden="true" />
-                  </a>
-                ))}
+            {project.links.length > 0 ? (
+              <div className="rail-block">
+                <p className="rail-label">Links</p>
+                <div className="rail-links">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      className="text-link"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                      <ExternalLink size={13} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
         </aside>
 

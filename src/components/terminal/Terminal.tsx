@@ -44,7 +44,7 @@ function InitialBanner() {
         Type <span className="terminal-line--amber">help</span> to list
         commands. Try{" "}
         <span className="terminal-line--amber">projects</span>,{" "}
-        <span className="terminal-line--amber">open ux-critic</span>, or{" "}
+        <span className="terminal-line--amber">open gliffy-forge-native</span>, or{" "}
         <span className="terminal-line--amber">theme light</span>.
       </p>
     </>

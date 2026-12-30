@@ -20,8 +20,8 @@ export function ContactCta() {
               Get in touch<span className="hero-dot">.</span>
             </h2>
             <p className="contact-copy">
-              Open to conversations about full-stack platforms, AI agents,
-              developer tooling, and design-heavy engineering work.
+              Open to conversations about platform migrations, AI-assisted
+              engineering, AI-native developer tooling, and security.
               {email
                 ? " Email works well for longer notes."
                 : " LinkedIn and GitHub are the fastest routes, and email is available on request."}
@@ -39,6 +39,17 @@ export function ContactCta() {
               </>
             ) : null}
             <div className="contact-links">
+              {siteProfile.resumeUrl ? (
+                <a
+                  className="contact-link"
+                  href={siteProfile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Resume (PDF)
+                  <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              ) : null}
               {siteProfile.socials.map((social) => (
                 <a
                   key={social.label}

@@ -6,6 +6,8 @@ import {
   visibleTalks,
   visibleWriting,
 } from "@/lib/content";
+import { domains } from "@content/domains";
+import { openSource } from "@content/openSource";
 import { normalizeSearch } from "@/lib/project-filter";
 
 export interface WebMcpToolDefinition {
@@ -137,6 +139,31 @@ function searchPortfolio(input?: Record<string, unknown>) {
     }
   }
 
+  for (const domain of domains) {
+    if (
+      matches(
+        `${domain.name} ${domain.company} ${domain.products} ${domain.summary} ${domain.outcomes.join(" ")}`,
+      )
+    ) {
+      results.push({
+        type: "domain",
+        title: domain.name,
+        detail: `${domain.company} — ${domain.products}: ${domain.summary}`,
+      });
+    }
+  }
+
+  for (const entry of openSource) {
+    if (matches(`${entry.name} ${entry.repo} ${entry.role} ${entry.summary}`)) {
+      results.push({
+        type: "open-source",
+        title: entry.name,
+        detail: `${entry.repo}: ${entry.summary}`,
+        url: entry.url,
+      });
+    }
+  }
+
   for (const item of visibleWriting) {
     if (matches(`${item.title} ${item.outlet} ${item.description}`)) {
       results.push({
@@ -177,7 +204,7 @@ function buildTools(): WebMcpToolDefinition[] {
     {
       name: "get_work",
       description:
-        "Return projects, optionally filtered by tag such as 'AI agents', 'MCP', 'Design', 'Developer tools', or 'Open source'.",
+        "Return projects, optionally filtered by tag such as 'AI engineering', 'Security', 'Platform', 'Leadership', 'Data', 'Frontend', or 'Open source'.",
       inputSchema: {
         type: "object",
         properties: { tag: { type: "string" } },
@@ -199,7 +226,7 @@ function buildTools(): WebMcpToolDefinition[] {
     {
       name: "search_portfolio",
       description:
-        "Search projects, skills, talks, and experience for a query string.",
+        "Search projects, skills, talks, experience, domains, open source, and writing for a query string.",
       inputSchema: {
         type: "object",
         properties: { query: { type: "string" } },

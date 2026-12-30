@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "validate": "tsx scripts/validate-content.ts",
+    "sync:contributions": "tsx scripts/sync-contributions.ts",
     "generate:agent-files": "tsx scripts/generate-agent-files.ts public",
     "generate:assets": "tsx scripts/generate-assets.mts"
   },

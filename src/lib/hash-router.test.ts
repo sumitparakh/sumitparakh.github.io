@@ -22,19 +22,19 @@ describe("parseHash", () => {
   });
 
   it("parses a case study with query parameters", () => {
-    expect(parseHash("#/work/ux-critic?section=approach&tab=notes")).toEqual({
+    expect(parseHash("#/work/gliffy-forge-native?section=approach&tab=notes")).toEqual({
       name: "caseStudy",
-      path: "/work/ux-critic",
-      slug: "ux-critic",
+      path: "/work/gliffy-forge-native",
+      slug: "gliffy-forge-native",
       query: { section: "approach", tab: "notes" },
     });
   });
 
   it("decodes slugs and handles missing leading slash", () => {
-    expect(parseHash("#work/serverless-mcp-demo")).toEqual({
+    expect(parseHash("#work/apigee-edge-opdk")).toEqual({
       name: "caseStudy",
-      path: "/work/serverless-mcp-demo",
-      slug: "serverless-mcp-demo",
+      path: "/work/apigee-edge-opdk",
+      slug: "apigee-edge-opdk",
       query: {},
     });
     expect(parseHash("#/work/my%20project").slug).toBe("my project");
@@ -44,6 +44,32 @@ describe("parseHash", () => {
     expect(parseHash("#/about/")).toEqual({
       name: "about",
       path: "/about",
+      query: {},
+    });
+  });
+
+  it("parses open source and ignores trailing slash", () => {
+    expect(parseHash("#/open-source/")).toEqual({
+      name: "openSource",
+      path: "/open-source",
+      query: {},
+    });
+    expect(parseHash("#/open-source")).toEqual({
+      name: "openSource",
+      path: "/open-source",
+      query: {},
+    });
+  });
+
+  it("parses talks and ignores trailing slash", () => {
+    expect(parseHash("#/talks/")).toEqual({
+      name: "talks",
+      path: "/talks",
+      query: {},
+    });
+    expect(parseHash("#/talks")).toEqual({
+      name: "talks",
+      path: "/talks",
       query: {},
     });
   });
@@ -74,8 +100,8 @@ describe("buildHash", () => {
       "#/work?q=mcp&tag=ai-agents",
     );
     expect(buildHash("", {})).toBe("#/");
-    expect(buildHash("/work/ux-critic", { section: "approach" })).toBe(
-      "#/work/ux-critic?section=approach",
+    expect(buildHash("/work/gliffy-forge-native", { section: "approach" })).toBe(
+      "#/work/gliffy-forge-native?section=approach",
     );
   });
 

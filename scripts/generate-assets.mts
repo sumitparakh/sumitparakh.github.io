@@ -103,13 +103,13 @@ const ogHtml = `<!doctype html>
     </div>
     <div class="mid">
       <h1>Sumit<br>Parakh<em>.</em></h1>
-      <p class="role">I build <strong>full-stack platforms</strong> and explore how <strong>AI agents</strong> change the way we build software.</p>
+      <p class="role">I build <strong>Atlassian apps</strong>, <strong>AI-native developer tooling</strong>, and <strong>data-masking platforms</strong>.</p>
     </div>
     <div class="bottom">
       <div class="signal">
         <i style="height:18px"></i><i style="height:34px"></i><i style="height:58px"></i><i style="height:26px"></i><i style="height:46px"></i><i style="height:64px"></i><i style="height:32px"></i><i style="height:52px"></i><i style="height:22px"></i><i style="height:40px"></i><i style="height:16px"></i><i style="height:30px"></i>
       </div>
-      <div class="url">sumitparakh<strong>.github.io</strong></div>
+      <div class="url">sumit<strong>.abcl.ai</strong></div>
     </div>
   </div>
 </body>

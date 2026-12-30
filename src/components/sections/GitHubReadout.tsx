@@ -14,7 +14,7 @@ export function GitHubReadout() {
   const items = [
     {
       label: "Experience",
-      value: experienceStat?.value ?? "12+ yrs",
+      value: experienceStat?.value ?? "11+ yrs",
       note: experienceStat?.note ?? "building software",
       isLoading: false,
     },

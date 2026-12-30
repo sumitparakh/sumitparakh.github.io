@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { domains } from "../content/domains";
 import { experience } from "../content/experience";
+import { openSource } from "../content/openSource";
 import { profile } from "../content/profile";
 import { projects } from "../content/projects";
 import { skills } from "../content/skills";
@@ -103,6 +105,33 @@ function buildLlmsTxt(): string {
   }
   lines.push(`- Website: ${SITE_URL}/`);
   lines.push("");
+  lines.push("## Domains");
+  lines.push("");
+  for (const domain of domains) {
+    lines.push(
+      `- ${domain.name} — ${domain.company} (${domain.products}), ${domain.period}: ${domain.summary}`,
+    );
+  }
+  lines.push("");
+  lines.push("## Open source");
+  lines.push("");
+  for (const entry of openSource.filter((item) =>
+    ["core", "spotlight", "fixes"].includes(item.group),
+  )) {
+    lines.push(
+      `- [${entry.name}](${entry.url}): ${entry.summary} (${entry.period}, ${entry.role}).`,
+    );
+  }
+  lines.push(`- Full ledger with documentation, created tools, proposals and other merges: ${SITE_URL}/llms-full.txt`);
+  lines.push("");
+  lines.push("## Talks");
+  lines.push("");
+  for (const talk of visibleTalks) {
+    lines.push(
+      `- ${talk.title} — ${talk.event} (${talk.date}${talk.audience ? `, ${talk.audience}` : ""}): ${talk.description}`,
+    );
+  }
+  lines.push("");
   lines.push("## Selected work");
   lines.push("");
   for (const project of visibleProjects) {
@@ -115,7 +144,9 @@ function buildLlmsTxt(): string {
   lines.push("");
   lines.push(`- Home: ${SITE_URL}/`);
   lines.push(`- Work explorer: ${SITE_URL}/#/work`);
-  lines.push(`- About, experience, talks, contact: ${SITE_URL}/#/about`);
+  lines.push(`- Open source, domains, and contributions: ${SITE_URL}/#/open-source`);
+  lines.push(`- Talks and internal trainings: ${SITE_URL}/#/talks`);
+  lines.push(`- About, experience, contact: ${SITE_URL}/#/about`);
   for (const project of visibleProjects) {
     lines.push(
       `- Case study: ${project.title}: ${caseStudyUrl(project.slug)}`,
@@ -185,6 +216,22 @@ function buildLlmsFull(): string {
   lines.push("");
   for (const project of visibleProjects) {
     lines.push(caseStudyMarkdown(project));
+  }
+
+  lines.push("## Open source");
+  lines.push("");
+  for (const entry of openSource) {
+    lines.push(`### ${entry.name} (${entry.repo})`);
+    lines.push("");
+    lines.push(`${entry.role}, ${entry.period}`);
+    lines.push("");
+    lines.push(entry.summary);
+    const metrics = (entry.metrics ?? [])
+      .map((metric) => `${metric.value} ${metric.label}`)
+      .join(", ");
+    if (metrics) lines.push(`- Metrics: ${metrics}`);
+    lines.push(`- URL: ${entry.url}`);
+    lines.push("");
   }
 
   lines.push("## Experience");
@@ -265,6 +312,8 @@ function buildWorkJson(): string {
         { path: "/", hash: "#/", title: "Home" },
         { path: "/work", hash: "#/work", title: "Work explorer" },
         { path: "/work/:slug", hash: "#/work/:slug", title: "Case study" },
+        { path: "/open-source", hash: "#/open-source", title: "Open source" },
+        { path: "/talks", hash: "#/talks", title: "Talks" },
         { path: "/about", hash: "#/about", title: "About and contact" },
       ],
       profile: {
@@ -283,6 +332,8 @@ function buildWorkJson(): string {
         interests: profile.interests,
       },
       projects: visibleProjects,
+      domains,
+      openSource,
       experience: visibleExperience,
       talks: visibleTalks,
       writing: visibleWriting,
@@ -310,7 +361,7 @@ function buildServerCard(): string {
         {
           name: "get_work",
           description:
-            "Return projects, optionally filtered by a tag such as 'AI agents', 'MCP', 'Design', 'Developer tools', or 'Open source'.",
+            "Return projects, optionally filtered by a tag such as 'AI engineering', 'Security', 'Platform', 'Leadership', 'Data', 'Frontend', or 'Open source'.",
           inputSchema: {
             type: "object",
             properties: { tag: { type: "string" } },
@@ -330,7 +381,7 @@ function buildServerCard(): string {
         {
           name: "search_portfolio",
           description:
-            "Search projects, skills, talks, and experience for a query string.",
+            "Search projects, skills, talks, experience, domains, open source, and writing for a query string.",
           inputSchema: {
             type: "object",
             properties: { query: { type: "string" } },

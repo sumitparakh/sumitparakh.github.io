@@ -306,7 +306,7 @@ export function runTerminalCommand(raw: string): CommandResult {
         return {
           output: (
             <Line tone="error">
-              usage: open &lt;slug&gt;. Try open ux-critic.
+              usage: open &lt;slug&gt;. Try open gliffy-forge-native.
             </Line>
           ),
         };

@@ -9,10 +9,12 @@ Personal portfolio for **Sumit Parakh**: a static-exported Next.js single-page a
 ## What is inside
 
 - **Hash-routed SPA** so reloads, deep links, and back/forward never 404 on GitHub Pages.
-- **Home** (`#/`): asymmetric typography-led hero with an interactive signal-routing map of lines of work and a synced channel guide, selected work index, workbench with live oscilloscope + inline terminal, live GitHub readout with snapshot fallback, talk highlight, "Now", contact CTA.
-- **Work explorer** (`#/work`): searchable, tag-filterable master-detail project index plus timeline view; filters, search, sort, and view sync to the URL.
+- **Home** (`#/`): wide typography-led hero with an interactive domain router covering six business domains and concrete outcomes, selected work index, open-source preview, workbench with live oscilloscope + inline terminal, live GitHub readout with snapshot fallback, talk highlight, "Now", contact CTA.
+- **Work explorer** (`#/work`): searchable, tag-filterable master-detail case-study index plus timeline view for professional work; filters, search, sort, and view sync to the URL.
+- **Open source** (`#/open-source`): year-wise GitHub contribution activity heatmap, plus ledger of core contributions, merged fixes, documentation PRs, repo links, and technology icons.
+- **Talks** (`#/talks`): public conference talks and company-internal trainings, split into Public talks and Internal talks & trainings with featured public talk styling.
 - **Case studies** (`#/work/:slug`): sticky metadata rail, section deep links, outcome callout, prev/next navigation.
-- **About** (`#/about`): bio, local avatar, profile facts, skills, experience log (draft-gated), talks, optional writing links, contact.
+- **About** (`#/about`): bio, local avatar, profile facts, skills, experience, optional writing links, contact.
 - **Command palette** (`Cmd/Ctrl+K`): keyboard-first navigation, project search, theme/motion/copy-email actions, external links.
 - **Terminal overlay** (`Ctrl+``): a real command parser with history, tab completion, and commands wired to portfolio content.
 - **Theme + motion controls**: dark/light/system theme persisted in `localStorage`; standard/reduced/off motion preference with a visible pause control for the signal animation.
@@ -53,6 +55,7 @@ Scripts:
 | `npm run typecheck` | `tsc --noEmit`. |
 | `npm run test` | Vitest unit tests (hash router and project filters). |
 | `npm run validate` | Validate `content/` (required fields, unique slugs, safe links, draft warnings). |
+| `npm run sync:contributions` | Refresh `content/contributions.ts` from the GitHub contributions calendar (uses `GITHUB_TOKEN` or `gh` auth). |
 | `npm run generate:assets` | Regenerate `public/og.png`, favicons, and `public/avatar.webp` (uses installed Google Chrome and `sharp`). |
 | `npm run generate:agent-files` | Regenerate `public/llms.txt`, `llms-full.txt`, `work.json`, and the MCP card from content. |
 
@@ -65,13 +68,15 @@ The site is one static `index.html`; all views live behind the hash.
 | `#/` or `/` | Home |
 | `#/work` | Project explorer |
 | `#/work/:slug` | Case study |
+| `#/open-source` | Open-source ledger |
+| `#/talks` | Talks |
 | `#/about` | About and contact |
 | anything else | "Signal lost" not-found view |
 
 Query state lives inside the hash for shareable URLs:
 
-- `#/work?q=mcp&tag=AI%20agents&sort=newest&view=timeline`
-- `#/work/ux-critic?section=approach`
+- `#/work?q=forge&tag=Platform&sort=newest&view=timeline`
+- `#/work/gliffy-forge-native?section=approach`
 - `#/about?to=contact`
 
 Implementation:
@@ -90,9 +95,12 @@ Everything visible comes from typed files in `content/`:
 | --- | --- |
 | `content/types.ts` | TypeScript data model. |
 | `content/profile.ts` | Name, role, company, location, bios, socials, email, resume URL, avatar, stats snapshot, interests. |
-| `content/projects.ts` | Projects: slug, title, year, role, status, summary, outcome, tags, stack, links, optional GitHub snapshot, case-study sections/media. |
+| `content/projects.ts` | Work case studies only: slug, title, year, role, status, summary, outcome, tags, stack, links, optional GitHub snapshot, case-study sections/media. |
+| `content/domains.ts` | Business-domain map: domain, company/products, period, summary, outcomes, related case-study slugs. |
+| `content/openSource.ts` | Open-source ledger: repo, role, period, summary, metrics, technology keys, group. |
+| `content/contributions.ts` | Snapshot of public GitHub contribution calendar data used by the Open source activity heatmap. |
 | `content/experience.ts` | Experience timeline entries. |
-| `content/talks.ts` | Talks with links. |
+| `content/talks.ts` | Talks with event, date, audience, featured flag, and links. |
 | `content/writing.ts` | Optional external articles. The Writing section is hidden until non-empty. |
 | `content/skills.ts` | Skill groups. |
 
@@ -105,22 +113,25 @@ Everything visible comes from typed files in `content/`:
 
 ### Content checklist
 
-Before sharing broadly, review and fill these:
+Content is populated from `docs/Sumit_Parakh_Resume.md` and `docs/career-evidence-public.md`. Keep these in sync when the source data changes:
 
-1. **Profile**: confirm current title, company, location, and bio. Provide a public email by setting `profile.email`; set `profile.resumeUrl` after adding `public/resume.pdf`.
-2. **Experience**: confirm `content/experience.ts` dates and details, then set `draft: false` on the Perforce Software entry (or replace it).
-3. **Projects**: review case-study wording, add outcomes/metrics and media; confirm roles (for example, `nx-python` is seeded as Contributor with 5 contributions and 10 forks, not creator).
-4. **Talks**: confirm the AI-India 2026 talk date, event URL, slides, or video links.
-5. **Writing**: add external article links to `content/writing.ts` if desired.
-6. **Stats**: update the snapshot in `profile.ts` if you stop fetching live numbers; the site fetches GitHub public stats live with a 1-hour session cache and falls back to the snapshot.
+1. **Profile**: `profile.email` is public and `profile.resumeUrl` points at `public/resume.pdf` (copied from `docs/Sumit_Parakh_Resume.pdf`). Refresh the PDF when the resume changes.
+2. **Experience**: `content/experience.ts` holds the public career timeline; keep entries free of internal names, ticket IDs, and customer details.
+3. **Projects**: the Work pages contain professional case studies only; personal open-source projects live in `content/openSource.ts`. Work case studies intentionally have empty `links` when no public URL exists.
+4. **Domains**: `content/domains.ts` drives the hero domain router; each domain's `projectSlugs` must point at existing case studies.
+5. **Open source**: `content/openSource.ts` drives the home preview and the Open source page (core, spotlight, fixes, docs, `also`). Every entry needs tech keys that map to `public/tech-icons/*.svg`. Verify PRs and metrics on GitHub before editing. The `angular/angular` entry is documentation PRs, not merged PRs; the Boa entry is a closed unmerged draft PR and is labeled as such.
+6. **Contributions**: `content/contributions.ts` is a snapshot of the public GitHub contributions calendar; refresh it with `npm run sync:contributions` when you want new activity reflected.
+7. **Talks**: `content/talks.ts` supports `audience` (`public`/`internal`) and `featured` for the Home On stage highlight; the Talks page splits public and internal talks. Internal talks have empty `links`; public talks should include a talk or repo link.
+8. **Writing**: the section stays hidden until `content/writing.ts` has public external articles.
+9. **Stats**: update the snapshot in `profile.ts` if you stop fetching live numbers; the site fetches GitHub public stats live with a 1-hour session cache and falls back to the snapshot.
 
 ### Generating agent files
 
 `npm run generate:agent-files` (or the `predev` / `prebuild` hooks) reads `content/` and writes:
 
-- `public/llms.txt`: concise profile, selected work, routes, links to machine-readable files, and WebMCP tool list.
+- `public/llms.txt`: concise profile, domains, selected work, open source, talks, routes, links to machine-readable files, and WebMCP tool list.
 - `public/llms-full.txt`: full markdown archive of bio, projects, case studies, experience, talks, skills, and writing.
-- `public/work.json`: structured JSON (`generatedAt`, `siteUrl`, `routes`, `profile`, `projects`, `experience`, `talks`, `writing`, `skills`).
+- `public/work.json`: structured JSON (`generatedAt`, `siteUrl`, `routes`, `profile`, `projects`, `domains`, `openSource`, `experience`, `talks`, `writing`, `skills`).
 - `public/.well-known/mcp/server-card.json`: MCP discovery card describing the read-only tools and resource URLs.
 
 These generated files are gitignored; they are rebuilt automatically before dev and build.
@@ -162,9 +173,9 @@ curl -I https://sumit.abcl.ai/
 
 Verify after deployment:
 
-- `https://sumit.abcl.ai/#/work/ux-critic` loads and reloads correctly.
+- `https://sumit.abcl.ai/#/work/gliffy-forge-native` loads and reloads correctly.
 - `/llms.txt`, `/llms-full.txt`, `/work.json`, `/sitemap.xml`, `/robots.txt`, `/og.png` respond on the custom domain.
-- `https://sumit.abcl.ai/work/ux-critic` returns the `404.html` shell that redirects to `/#/work/ux-critic`.
+- `https://sumit.abcl.ai/work/gliffy-forge-native` returns the `404.html` shell that redirects to `/#/work/gliffy-forge-native`.
 - `https://sumitparakh.github.io/` redirects to `https://sumit.abcl.ai/`.
 - The repo is public.
 
@@ -178,7 +189,7 @@ scripts/                         Validate, generate, postbuild, preview, assets
 src/app/                         App Router entry, layout metadata/theme script, global CSS
 src/app/PortfolioApp.tsx         Client shell: routing, shortcuts, overlays, toast, WebMCP
 src/components/                  Header, footer, terminal, palette, hero, sections, UI primitives
-src/views/                       Home, Work, CaseStudy, About, NotFound
+src/views/                       Home, Work, CaseStudy, OpenSource, Talks, About, NotFound
 src/lib/                         Hash router, theme/motion stores, content selectors, filters, WebMCP
 src/hooks/                       React hooks for route, theme, motion, GitHub stats, signal mode, copy
 ```

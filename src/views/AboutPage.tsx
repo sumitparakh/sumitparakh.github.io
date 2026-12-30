@@ -8,7 +8,6 @@ import {
   siteProfile,
   siteSkills,
   visibleExperience,
-  visibleTalks,
   visibleWriting,
 } from "@/lib/content";
 
@@ -27,8 +26,10 @@ export function AboutPage() {
           About<span className="hero-dot">.</span>
         </h1>
         <p className="page-lede">
-          Engineer, tinkerer, music lover, and open-source fan. I build
-          full-stack platforms and explore how AI agents change software work.
+          Principal Software Engineer with 11+ years shipping platform
+          migrations and AI-native developer tooling across six business
+          domains: security remediation and open source, diagramming, testing
+          automation, compliance, API management and e-commerce.
         </p>
       </section>
 
@@ -140,52 +141,6 @@ export function AboutPage() {
                       ))}
                     </ul>
                   ) : null}
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {visibleTalks.length > 0 ? (
-          <section className="about-section" aria-labelledby="talks-title">
-            <div className="about-section-head">
-              <h2 id="talks-title" className="about-section-title">
-                Talks<span className="hero-dot">.</span>
-              </h2>
-            </div>
-            <div className="talks-list">
-              {visibleTalks.map((talk) => (
-                <article key={talk.title} className="talk-item">
-                  <div className="talk-meta">
-                    <span className="meta">{talk.date}</span>
-                    <span className="meta">{talk.event}</span>
-                    {talk.location ? (
-                      <span className="meta">{talk.location}</span>
-                    ) : null}
-                    {showDrafts && talk.draft ? (
-                      <span className="draft-chip">Draft</span>
-                    ) : null}
-                  </div>
-                  <h3 className="talk-title">{talk.title}</h3>
-                  <p className="talk-desc">{talk.description}</p>
-                  <div className="talk-links">
-                    {talk.links.map((link) => (
-                      <a
-                        key={link.href}
-                        className="text-link"
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {link.label}
-                        <ArrowUpRight
-                          size={13}
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ))}
-                  </div>
                 </article>
               ))}
             </div>

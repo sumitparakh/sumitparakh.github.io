@@ -1,11 +1,5 @@
 import type { Profile } from "./types";
 
-/*
-  Seeded from public profile data checked on 2026-12-27.
-  Confirm the current title, company, and dates before publishing.
-  Email and resumeUrl stay null until you provide them.
-*/
-
 export const profile: Profile = {
   name: "Sumit Parakh",
   handle: "sumitparakh",
@@ -13,14 +7,14 @@ export const profile: Profile = {
   company: "Perforce Software",
   location: "Pune, India",
   shortBio:
-    "I build full-stack platforms and spend my time exploring how AI agents change the way we build software.",
+    "Principal Software Engineer with 11+ years shipping platform migrations, security work and AI-native developer tooling across six business domains.",
   longBio: [
-    "I am a Principal Software Engineer at Perforce Software, where I build and scale full-stack platforms with Angular, React, Node.js, Java, and Python.",
-    "Outside of product work I explore AI agents, the Model Context Protocol, developer tooling, and interface design. I care about tools that make engineering work clearer, faster, and easier to hand off.",
-    "I have been on GitHub since 2013 and still describe myself the same way: a programmer, a music lover, an open source fan, and someone who never stops learning.",
+    "I am a Principal Software Engineer at Perforce Software with 11+ years of experience building frontend products, Atlassian apps and AI-native developer tooling. I get up to speed fast on acquired products and ship what they need next: a web IDE to replace a Flash editor, a Forge-native Atlassian app, new long-term-support lines for end-of-life open-source libraries, and now data masking and sensitive-data discovery at Delphix.",
+    "Since 2025 I have led AI-assisted engineering and built AI-native developer tooling with Claude Code, Model Context Protocol (MCP) and agentic CI/CD automation. I designed and led Gliffy's Forge-native app for Confluence Cloud from feasibility study to Atlassian Marketplace launch, and I am one of Gliffy's AI Champions.",
+    "Outside of product work I contribute to open source and give talks on AI-assisted engineering and AI-native developer tooling. I care about tools that make engineering work clearer, faster, and easier to hand off.",
   ],
-  email: null,
-  resumeUrl: null,
+  email: "connectsumitparakh@gmail.com",
+  resumeUrl: "/resume.pdf",
   avatar: "/avatar.webp",
   avatarAlt: "Portrait of Sumit Parakh",
   socials: [
@@ -41,27 +35,31 @@ export const profile: Profile = {
     },
   ],
   stats: [
-    { label: "Experience", value: "12+ yrs", note: "building software" },
-    { label: "Public repos", value: "44", note: "on GitHub" },
+    { label: "Experience", value: "11+ yrs", note: "building software" },
+    { label: "Public repos", value: "45", note: "on GitHub" },
     { label: "Open source", value: "2013", note: "on GitHub since" },
-    { label: "Forks", value: "10", note: "on nx-python" },
+    {
+      label: "Open source PRs",
+      value: "103",
+      note: "merged into 20 projects",
+    },
   ],
-  statsUpdated: "2026-12-27",
+  statsUpdated: "2026-12-30",
   interests: [
     {
-      title: "AI agents and MCP",
+      title: "Data masking and sensitive data",
       description:
-        "Designing agent skills and serverless Model Context Protocol servers that hold up outside the demo.",
+        "Measuring sensitive-data discovery accuracy without customer data and building agentic CVE remediation at Delphix.",
     },
     {
-      title: "Developer tooling",
+      title: "AI-assisted engineering",
       description:
-        "Nx, build tooling, and small tools that remove repeated work from a team.",
+        "AI-native developer tooling (Claude Code plugins, skills, sandbox), agentic CI/CD, and the metrics that show whether AI-assisted changes hold up.",
     },
     {
-      title: "Interface quality",
+      title: "Platform migrations and security",
       description:
-        "Platform-aware UX reviews, accessibility, and evidence-based redesigns.",
+        "Forge-native Atlassian apps, open-source LTS lines, and hardening the path from commit to production.",
     },
   ],
 };

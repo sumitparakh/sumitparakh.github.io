@@ -8,6 +8,7 @@ import {
   type MouseEvent,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ArrowUp } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/palette/CommandPalette";
@@ -24,6 +25,8 @@ import { AboutPage } from "@/views/AboutPage";
 import { CaseStudyPage } from "@/views/CaseStudyPage";
 import { HomePage } from "@/views/HomePage";
 import { NotFoundPage } from "@/views/NotFoundPage";
+import { OpenSourcePage } from "@/views/OpenSourcePage";
+import { TalksPage } from "@/views/TalksPage";
 import { WorkPage } from "@/views/WorkPage";
 
 interface ToastState {
@@ -41,6 +44,7 @@ export function PortfolioApp() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   const mainRef = useRef<HTMLElement>(null);
   const previousPathRef = useRef<string | null>(null);
@@ -184,6 +188,7 @@ export function PortfolioApp() {
           ? Math.min(1, Math.max(0, window.scrollY / scrollable))
           : 0,
       );
+      setShowScrollTop(window.scrollY > 560);
     }
 
     function scheduleUpdate() {
@@ -205,6 +210,15 @@ export function PortfolioApp() {
   function handleSkip(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
     mainRef.current?.focus();
+  }
+
+  function handleScrollTop() {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+    mainRef.current?.focus({ preventScroll: true });
   }
 
   const project =
@@ -234,6 +248,12 @@ export function PortfolioApp() {
     } else {
       view = <NotFoundPage path={route.path} missingCaseStudy />;
     }
+  } else if (route.name === "openSource") {
+    view = <OpenSourcePage />;
+    viewKey = "open-source";
+  } else if (route.name === "talks") {
+    view = <TalksPage />;
+    viewKey = "talks";
   } else if (route.name === "about") {
     view = <AboutPage />;
     viewKey = "about";
@@ -270,6 +290,19 @@ export function PortfolioApp() {
       </main>
 
       <Footer />
+
+      {showScrollTop ? (
+        <button
+          type="button"
+          className="scroll-top"
+          onClick={handleScrollTop}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowUp size={16} strokeWidth={1.9} aria-hidden="true" />
+          <span>Top</span>
+        </button>
+      ) : null}
 
       <CommandPalette
         open={paletteOpen}

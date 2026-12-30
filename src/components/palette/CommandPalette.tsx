@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Code,
   Copy,
   ExternalLink,
   FileText,
@@ -17,6 +18,7 @@ import {
   Gauge,
   House,
   Layers,
+  Mic,
   Search,
   SunMoon,
   TerminalSquare,
@@ -113,8 +115,8 @@ function PalettePanel({ onClose }: PalettePanelProps) {
         id: "nav-home",
         group: "Pages",
         label: "Home",
-        description: "Hero, selected work, signal readout",
-        keywords: "home start index",
+        description: "Domains, selected work, open source",
+        keywords: "home start index domains",
         icon: <House size={17} strokeWidth={1.8} aria-hidden="true" />,
         run: () => navigate("/"),
       },
@@ -128,11 +130,29 @@ function PalettePanel({ onClose }: PalettePanelProps) {
         run: () => navigate("/work"),
       },
       {
+        id: "nav-open-source",
+        group: "Pages",
+        label: "Open source",
+        description: "Merged PRs, created tools, and docs",
+        keywords: "oss github contributions repositories",
+        icon: <Code size={17} strokeWidth={1.8} aria-hidden="true" />,
+        run: () => navigate("/open-source"),
+      },
+      {
+        id: "nav-talks",
+        group: "Pages",
+        label: "Talks",
+        description: "Public talks and internal trainings",
+        keywords: "speaking presentations trainings internal public",
+        icon: <Mic size={17} strokeWidth={1.8} aria-hidden="true" />,
+        run: () => navigate("/talks"),
+      },
+      {
         id: "nav-about",
         group: "Pages",
         label: "About",
-        description: "Bio, skills, talks, contact",
-        keywords: "bio experience talks contact",
+        description: "Bio, skills, experience, contact",
+        keywords: "bio experience contact",
         icon: <UserRound size={17} strokeWidth={1.8} aria-hidden="true" />,
         run: () => navigate("/about"),
       },
@@ -396,7 +416,7 @@ function PalettePanel({ onClose }: PalettePanelProps) {
         {groups.length === 0 ? (
           <p className="palette-empty" role="status">
             No matches for &quot;{query}&quot;. Try &quot;work&quot;,
-            &quot;theme&quot;, or &quot;ux-critic&quot;.
+            &quot;theme&quot;, or &quot;gliffy&quot;.
           </p>
         ) : (
           groups.map((group, groupIndex) => {

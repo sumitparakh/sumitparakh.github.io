@@ -1,4 +1,7 @@
+import { contributions } from "../content/contributions";
+import { domains } from "../content/domains";
 import { experience } from "../content/experience";
+import { openSource } from "../content/openSource";
 import { profile } from "../content/profile";
 import { projects } from "../content/projects";
 import { skills } from "../content/skills";
@@ -32,8 +35,9 @@ function validateLinks(
   links: { label: string; href: string }[],
   label: string,
   slugs: Set<string>,
+  requireAny = false,
 ): void {
-  if (!Array.isArray(links) || links.length === 0) {
+  if (!Array.isArray(links) || (requireAny && links.length === 0)) {
     errors.push(`${label} must have at least one link.`);
     return;
   }
@@ -81,7 +85,7 @@ if (profile.email !== null && !emailPattern.test(profile.email)) {
 if (profile.resumeUrl !== null && !profile.resumeUrl.startsWith("/")) {
   errors.push("profile.resumeUrl must be null or a local public path starting with /.");
 }
-validateLinks(profile.socials, "profile.socials", slugs);
+validateLinks(profile.socials, "profile.socials", slugs, true);
 
 if (profile.email === null) {
   warnings.push("profile.email is null. Contact falls back to social links.");
@@ -146,6 +150,129 @@ for (const [index, project] of projects.entries()) {
   validateLinks(project.links, `projects[${index}].links`, slugs);
 }
 
+const domainSlugs = new Set<string>();
+
+for (const [index, domain] of domains.entries()) {
+  const label = `domains[${index}] (${domain.slug || "no-slug"})`;
+
+  requireText(domain.slug, `${label}.slug`);
+  if (!slugPattern.test(domain.slug)) {
+    errors.push(`${label}.slug must be lowercase kebab-case.`);
+  }
+  if (domainSlugs.has(domain.slug)) {
+    errors.push(`Duplicate domain slug: ${domain.slug}`);
+  }
+  domainSlugs.add(domain.slug);
+
+  requireText(domain.code, `${label}.code`);
+  requireText(domain.name, `${label}.name`);
+  requireText(domain.company, `${label}.company`);
+  requireText(domain.products, `${label}.products`);
+  requireText(domain.period, `${label}.period`);
+  requireText(domain.summary, `${label}.summary`);
+  if (!Array.isArray(domain.outcomes) || domain.outcomes.length === 0) {
+    errors.push(`${label}.outcomes must not be empty.`);
+  }
+  validateArray(domain.outcomes, `${label}.outcomes`);
+  if (!Array.isArray(domain.projectSlugs) || domain.projectSlugs.length === 0) {
+    errors.push(`${label}.projectSlugs must not be empty.`);
+  }
+  for (const [slugIndex, slug] of (domain.projectSlugs ?? []).entries()) {
+    if (!requireText(slug, `${label}.projectSlugs[${slugIndex}]`)) continue;
+    if (!slugs.has(slug)) {
+      errors.push(`${label}.projectSlugs[${slugIndex}] points to an unknown project: ${slug}`);
+    }
+  }
+}
+
+const openSourceGroups = new Set(["core", "spotlight", "fixes", "docs", "also"]);
+const techKeys = new Set([
+  "typescript",
+  "javascript",
+  "angular",
+  "react",
+  "nodejs",
+  "nx",
+  "python",
+  "cypress",
+  "svelte",
+  "electron",
+  "rust",
+  "go",
+  "serverless",
+  "markdown",
+  "jest",
+  "modelcontextprotocol",
+]);
+const openSourceRepos = new Set<string>();
+
+for (const [index, entry] of openSource.entries()) {
+  const label = `openSource[${index}] (${entry.repo || "no-repo"})`;
+
+  requireText(entry.repo, `${label}.repo`);
+  if (openSourceRepos.has(entry.repo)) {
+    errors.push(`Duplicate open-source repo: ${entry.repo}`);
+  }
+  openSourceRepos.add(entry.repo);
+
+  requireText(entry.name, `${label}.name`);
+  if (requireText(entry.url, `${label}.url`) && !httpsPattern.test(entry.url)) {
+    errors.push(`${label}.url must be an https URL.`);
+  }
+  requireText(entry.role, `${label}.role`);
+  requireText(entry.period, `${label}.period`);
+  requireText(entry.summary, `${label}.summary`);
+  if (!Array.isArray(entry.tech) || entry.tech.length === 0) {
+    errors.push(`${label}.tech must not be empty.`);
+  }
+  for (const [techIndex, tech] of (entry.tech ?? []).entries()) {
+    if (!requireText(tech, `${label}.tech[${techIndex}]`)) continue;
+    if (!techKeys.has(tech)) {
+      errors.push(`${label}.tech[${techIndex}] is not a known tech key: ${tech}`);
+    }
+  }
+  if (!openSourceGroups.has(entry.group)) {
+    errors.push(`${label}.group is not a known group: ${entry.group}`);
+  }
+  for (const [metricIndex, metric] of (entry.metrics ?? []).entries()) {
+    requireText(metric.value, `${label}.metrics[${metricIndex}].value`);
+    requireText(metric.label, `${label}.metrics[${metricIndex}].label`);
+  }
+}
+
+const contributionYears = new Set<number>();
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+for (const [index, year] of contributions.entries()) {
+  const label = `contributions[${index}]`;
+  if (!Number.isInteger(year.year) || year.year < 2000) {
+    errors.push(`${label}.year must be a four-digit year.`);
+  }
+  if (contributionYears.has(year.year)) {
+    errors.push(`Duplicate contribution year: ${year.year}`);
+  }
+  contributionYears.add(year.year);
+  if (!Number.isInteger(year.total) || year.total < 0) {
+    errors.push(`${label}.total must be a non-negative integer.`);
+  }
+  if (!Array.isArray(year.activeDays)) {
+    errors.push(`${label}.activeDays must be an array.`);
+    continue;
+  }
+  for (const [dayIndex, day] of year.activeDays.entries()) {
+    const dayLabel = `${label}.activeDays[${dayIndex}]`;
+    if (!datePattern.test(day.date)) {
+      errors.push(`${dayLabel}.date must be YYYY-MM-DD.`);
+    }
+    if (!Number.isInteger(day.count) || day.count <= 0) {
+      errors.push(`${dayLabel}.count must be a positive integer.`);
+    }
+    if (![1, 2, 3, 4].includes(day.level)) {
+      errors.push(`${dayLabel}.level must be 1-4.`);
+    }
+  }
+}
+
 for (const [index, entry] of experience.entries()) {
   const label = `experience[${index}]`;
   requireText(entry.company, `${label}.company`);
@@ -164,6 +291,13 @@ for (const [index, talk] of talks.entries()) {
   requireText(talk.event, `${label}.event`);
   requireText(talk.date, `${label}.date`);
   requireText(talk.description, `${label}.description`);
+  if (
+    talk.audience !== undefined &&
+    talk.audience !== "public" &&
+    talk.audience !== "internal"
+  ) {
+    errors.push(`${label}.audience must be public or internal.`);
+  }
   validateLinks(talk.links, `${label}.links`, slugs);
   if (talk.draft) {
     warnings.push(`${label} is a draft and will be hidden from production builds.`);
@@ -207,5 +341,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Content check passed: ${projects.length} projects, ${experience.length} experience entries, ${talks.length} talks, ${writing.length} writing items.`,
+  `Content check passed: ${projects.length} projects, ${domains.length} domains, ${openSource.length} open-source entries, ${contributions.length} contribution years, ${experience.length} experience entries, ${talks.length} talks, ${writing.length} writing items.`,
 );

@@ -5,8 +5,10 @@ import { InstrumentPanel } from "@/components/hero/InstrumentPanel";
 import { SignalHero } from "@/components/hero/SignalHero";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { GitHubReadout } from "@/components/sections/GitHubReadout";
+import { OpenSourceSection } from "@/components/sections/OpenSourceSection";
 import {
   featuredProjects,
+  featuredTalks,
   showDrafts,
   siteProfile,
   visibleProjects,
@@ -17,7 +19,9 @@ import { buildHash } from "@/lib/hash-router";
 import { openTerminal } from "@/lib/ui-events";
 
 export function HomePage() {
-  const workLog = visibleProjects.length > 0 ? visibleProjects : featuredProjects;
+  const workLog =
+    featuredProjects.length > 0 ? featuredProjects : visibleProjects;
+  const stageTalks = featuredTalks.length > 0 ? featuredTalks : visibleTalks;
 
   return (
     <div className="view">
@@ -34,8 +38,8 @@ export function HomePage() {
                 Selected work<span className="hero-dot">.</span>
               </h2>
               <p className="section-intro">
-                Agent skills, MCP demos, and tools built while shipping
-                full-stack platforms. Each row opens a case study.
+                Platform launches, AI engineering programs, and security work
+                shipped at Perforce. Each row opens a case study.
               </p>
             </div>
             <a className="section-link" href={buildHash("/work")}>
@@ -83,6 +87,8 @@ export function HomePage() {
         </div>
       </section>
 
+      <OpenSourceSection preview />
+
       <section
         className="section section-rule"
         aria-labelledby="workbench-title"
@@ -115,7 +121,7 @@ export function HomePage() {
 
       <GitHubReadout />
 
-      {visibleTalks.length > 0 ? (
+      {stageTalks.length > 0 ? (
         <section
           className="section section-rule"
           aria-labelledby="stage-title"
@@ -127,21 +133,29 @@ export function HomePage() {
                   On stage<span className="hero-dot">.</span>
                 </h2>
                 <p className="section-intro">
-                  Talks about the parts of agent infrastructure that get harder
-                  after the demo.
+                  Conference talks and internal trainings on AI-assisted
+                  engineering, Claude Code and MCP.
                 </p>
               </div>
-              <a className="section-link" href={buildHash("/about")}>
-                About
+              <a className="section-link" href={buildHash("/talks")}>
+                All talks
                 <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>
 
-            {visibleTalks.map((talk) => (
+            {stageTalks.map((talk) => (
               <article key={talk.title} className="stage">
                 <div className="stage-meta">
                   <span className="meta">{talk.date}</span>
-                  <span className="meta">{talk.event}</span>
+                  <span
+                    className={
+                      talk.audience === "public"
+                        ? "talk-event-highlight"
+                        : "meta"
+                    }
+                  >
+                    {talk.event}
+                  </span>
                   {talk.location ? (
                     <span className="meta">{talk.location}</span>
                   ) : null}
@@ -150,24 +164,26 @@ export function HomePage() {
                   <h3 className="stage-title">{talk.title}</h3>
                   <p className="stage-desc">{talk.description}</p>
                 </div>
-                <div className="stage-links">
-                  {talk.links.map((link) => (
-                    <a
-                      key={link.href}
-                      className="text-link"
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.label}
-                      <ArrowUpRight
-                        size={13}
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ))}
-                </div>
+                {talk.links.length > 0 ? (
+                  <div className="stage-links">
+                    {talk.links.map((link) => (
+                      <a
+                        key={link.href}
+                        className="text-link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                        <ArrowUpRight
+                          size={13}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </article>
             ))}
           </div>

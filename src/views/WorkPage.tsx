@@ -37,8 +37,8 @@ function EmptyState({ query, tag, onReset }: EmptyStateProps) {
     <div className="empty-state">
       <h2 className="empty-title">No projects in this signal.</h2>
       <p className="empty-text">
-        {detail} Try clearing the filter or searching for &quot;MCP&quot;,
-        &quot;Nx&quot;, or &quot;UX&quot;.
+        {detail} Try clearing the filter or searching for &quot;Forge&quot;,
+        &quot;CVE&quot;, or &quot;Apigee&quot;.
       </p>
       <button type="button" className="btn btn-secondary" onClick={onReset}>
         <RotateCcw size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -170,8 +170,9 @@ export function WorkPage({ query }: WorkPageProps) {
           Work<span className="hero-dot">.</span>
         </h1>
         <p className="page-lede">
-          Case studies, experiments, and open-source tools. Search by title,
-          stack, or the story behind a project.
+          Case studies from product, platform and security work across six
+          business domains. Search by title, stack, or the story behind a
+          project.
         </p>
       </section>
 

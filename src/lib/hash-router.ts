@@ -1,4 +1,11 @@
-export type RouteName = "home" | "work" | "caseStudy" | "about" | "notFound";
+export type RouteName =
+  | "home"
+  | "work"
+  | "caseStudy"
+  | "openSource"
+  | "talks"
+  | "about"
+  | "notFound";
 
 export interface Route {
   name: RouteName;
@@ -69,6 +76,14 @@ export function parseHash(hash: string): Route {
         query,
       };
     }
+  }
+
+  if (segments[0] === "open-source" && segments.length === 1) {
+    return { name: "openSource", path: "/open-source", query };
+  }
+
+  if (segments[0] === "talks" && segments.length === 1) {
+    return { name: "talks", path: "/talks", query };
   }
 
   if (segments[0] === "about" && segments.length === 1) {

@@ -19,17 +19,6 @@ export interface LinkItem {
   kind?: LinkKind;
 }
 
-export interface ProjectMilestone {
-  label: string;
-  date: string;
-}
-
-export interface ProjectSignal {
-  code: string;
-  label: string;
-  milestones: ProjectMilestone[];
-}
-
 export interface ProjectMedia {
   src: string;
   alt: string;
@@ -60,7 +49,6 @@ export interface Project {
   featured?: boolean;
   summary: string;
   outcome?: string;
-  signal?: ProjectSignal;
   tags: string[];
   stack: string[];
   links: LinkItem[];
@@ -92,6 +80,8 @@ export interface Talk {
   date: string;
   location?: string;
   description: string;
+  audience?: "public" | "internal";
+  featured?: boolean;
   links: LinkItem[];
   draft?: boolean;
 }
@@ -125,6 +115,67 @@ export interface Stat {
 export interface Interest {
   title: string;
   description: string;
+}
+
+export interface Domain {
+  slug: string;
+  code: string;
+  name: string;
+  company: string;
+  products: string;
+  period: string;
+  summary: string;
+  outcomes: string[];
+  projectSlugs: string[];
+}
+
+export type OpenSourceGroup = "core" | "spotlight" | "fixes" | "docs" | "also";
+
+export type TechKey =
+  | "typescript"
+  | "javascript"
+  | "angular"
+  | "react"
+  | "nodejs"
+  | "nx"
+  | "python"
+  | "cypress"
+  | "svelte"
+  | "electron"
+  | "rust"
+  | "go"
+  | "serverless"
+  | "markdown"
+  | "jest"
+  | "modelcontextprotocol";
+
+export interface OpenSourceMetric {
+  value: string;
+  label: string;
+}
+
+export interface OpenSourceContribution {
+  repo: string;
+  name: string;
+  url: string;
+  role: string;
+  period: string;
+  summary: string;
+  metrics?: OpenSourceMetric[];
+  tech: TechKey[];
+  group: OpenSourceGroup;
+}
+
+export interface ContributionDay {
+  date: string;
+  count: number;
+  level: 1 | 2 | 3 | 4;
+}
+
+export interface ContributionYear {
+  year: number;
+  total: number;
+  activeDays: ContributionDay[];
 }
 
 export interface Profile {

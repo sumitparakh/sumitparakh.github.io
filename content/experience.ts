@@ -10,6 +10,7 @@ export const experience: ExperienceEntry[] = [
       "Delphix Continuous Compliance and Data Control Tower (DCT) data masking; Gliffy AI Champion through Jul 2026; internal security tooling.",
     highlights: [
       "Build a Claude Code and Jenkins pipeline that finds, fixes, verifies and merges vulnerable dependencies in the masking codebase; fixed 12 dependency CVEs (Apache MINA, undici and others).",
+      "Automated dependency-CVE fixes with Claude Code in GitHub Actions (one pull request per repository, validating that only manifest and lock files change) and analyzed agent cost drivers to reduce run cost.",
       "Collaborated with the ProdSec team to co-lead and build an internal security-findings platform (FastAPI, React, PostgreSQL, Google Cloud Run) unifying findings from multiple security tools, with role-based access and an AI assistant; took the hackathon prototype through its production build in about a quarter.",
       "Designed a benchmarking framework that measures the accuracy of automated sensitive-data discovery without customer data, and delivered classifier accuracy fixes.",
       "Authored the architecture proposal and phased migration plan to unify several profiling implementations, with a working proof of concept.",
@@ -41,7 +42,9 @@ export const experience: ExperienceEntry[] = [
       "Gliffy for Confluence Cloud and Data Center; OpenLogic AngularJS, Bootstrap and angular-translate LTS (shared).",
     highlights: [
       "Designed and led the Forge-native Gliffy app from feasibility study to a Minimum Viable Product (MVP) built by a core team of 3 in 3 months.",
+      "Investigated Atlassian Government Cloud eligibility for the Forge-native Gliffy app and documented the platform prerequisites.",
       "Assessed what a full revamp of Gliffy Online would take (framework upgrades, security debt, blockers and effort) and made the case for end of sale; the product went end-of-sale in Feb 2025.",
+      "Fixed CSRF, session-invalidation and CORS weaknesses in Gliffy Online and about a dozen post-hotfix regressions within a week.",
       "Owned the 10.1.6 release, fixed 4 Confluence 9 migration regressions in 9 days and scoped the Confluence 9.2 upgrade.",
       "Introduced GitHub Copilot and a prompt library to speed up the Forge migration; presented it on Perforce's Tech Buzz show.",
       "Launched a new OpenLogic AngularJS 1.5.x LTS line: planned 17 security backports (12 public CVEs, 5 High), led 2 engineers, reviewed their fixes and shipped releases 1.5.12 to 1.5.15 in about 6 weeks.",
